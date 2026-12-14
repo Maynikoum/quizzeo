@@ -9,12 +9,17 @@ Jour 1 :
 
 - Athish :
 
+* Rédaction des idées sur README.md
+* Début de rédaction de code PHP.
+
 - Chady :
 
 * Création d'un dépot Github pour le groupe.
 * Rédaction du calendrier de suivi pour le groupe.
-* Réalisation du bonus
+* Réalisation du bonus pour empêcher le push sur le main.
+* Début de rédaction de code PHP.
 
 - Ilies :
 
-*
+* Réalisation du brouillon html pour tester.
+* Rédaction des idées sur README.md
