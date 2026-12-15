@@ -3,8 +3,8 @@
 session_start();
 
 
-$texte = "Bienvenue sur Quizzeo";
-echo '<span style="font-size: 45px;">' . $texte . '</span>';
+$texte = "Bienvenue sur MALINI RASAKARAN";
+echo '<span style="font-size: 100px;">' . $texte . '</span>';
 
 $user = "";
 $emailuser = "";
@@ -12,3 +12,7 @@ $passworduser = "";
 
 
 $client = [$user => "user", $emailuser => "emailuser", $passworduser => "$passworduser"];
+
+echo $user;
+echo $emailuser;
+echo $passworduser;
