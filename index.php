@@ -191,13 +191,6 @@ h1 span {
 ?>
 
 
-
-
-
-
-
-
-
 <?php
 $user = "";
 $emailuser = "";

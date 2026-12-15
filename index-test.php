@@ -8,7 +8,6 @@ body {
     margin: 0;
 }
 
-/* LOGO */
 .logo {
     position: absolute;
     top: 10px;
@@ -23,7 +22,6 @@ body {
 .e { color: #0085D0; }
 .o { color: #f5ad35; }
 
-/* MENU */
 .accueil, .quizz, .connexion {
     position: absolute;
     top: 35px;
@@ -44,7 +42,6 @@ body {
 .quizz a { color: #ed6875; }
 .connexion a { color: #0085D0; }
 
-/* BOUTON INSCRIPTION */
 .btn-inscription {
     position: absolute;
     top: 20px;
@@ -58,7 +55,6 @@ body {
     border-radius: 30px;
 }
 
-/* ACCUEIL */
 .bienvenue {
     text-align: center;
     margin-top: 145px;
