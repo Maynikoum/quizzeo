@@ -1,3 +1,8 @@
 automation:
   auto_issue_session: true
+<<<<<<< HEAD
+  remote_control: false!
+  
+=======
   remote_control: false
+>>>>>>> 8aa9808adc92d3cec0397de0acf2e3be5c8b1ff0
