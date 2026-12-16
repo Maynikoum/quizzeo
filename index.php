@@ -25,7 +25,7 @@ require_once __DIR__ . '/init.php';
     </div>
 
     <div class="quizz">
-        <a href="Accueil.php">Quizz</a>
+        <a href="inscription.php">Quizz</a>
     </div>
 
     <div class="connexion">
@@ -38,7 +38,7 @@ require_once __DIR__ . '/init.php';
 
     <div class="bienvenue">
         <h1>Bienvenue sur <span>QUIZZEO !</span></h1>
-        <a href="Accueil.php">Commencer à jouer !</a>
+        <a href="inscription.php">Commencer à jouer !</a>
     </div>
 
 </body>
