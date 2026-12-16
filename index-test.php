@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
     </div>
 
     <div class="accueil">
-        <a href="index.php">Accueil</a>
+        <a href="index-test.php">Accueil</a>
     </div>
 
     <div class="quizz">
