@@ -2,17 +2,16 @@
 <?php
 
 require_once __DIR__ . '/Database.php';
-echo "salut";
+echo "";
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
     echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
     
     $new_user = [
         "email"=>$_POST["email"],
-        "motdepasse"=> $_POST['motdepasse'],
-        "nom"=> $_POST['nom'],
-        "prenom"=> $_POST['prenom'],
-
+        "mot_de_passe"=> $_POST["mot_de_passe"],
+        "nom"=> $_POST["nom"],
+        "prenom"=> $_POST["prenom"],
     
     ];
 
@@ -28,7 +27,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "nom" => $new_user["nom"],
         "prenom" => $new_user["prenom"],
         "email" => $new_user["email"],
-        "mot_de_passe" => $new_user["motdepasse"]
+        "mot_de_passe" => $new_user["mot_de_passe"]
     ]);
 
     echo $pdo->lastInsertId();
@@ -92,7 +91,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <input type="email" name="email" placeholder="Votre adresse mail" required>
 
-            <input type="password" name="motdepasse" placeholder="Votre mot de passe" required>
+            <input type="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required>
 
             <button type="submit">Créer mon compte</button>
 
