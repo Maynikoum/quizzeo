@@ -2,10 +2,8 @@
 <?php
 
 require_once __DIR__ . '/Database.php';
-echo "";
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
-    echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
     
     $new_user = [
         "email"=>$_POST["email"],
@@ -15,7 +13,6 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     
     ];
 
-    var_dump($new_user);
 
     if(isset($new_user["email"]) && isset($new_user["mot_de_passe"])) {
     $pdo = Database::getPdo();
@@ -29,11 +26,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "mot_de_passe" => $new_user["mot_de_passe"]
     ]);
 
-    echo "ici";
-
-
-    var_dump($pdo);
-
+    header('Location: connexion.php');
     };
     exit();
 

@@ -24,11 +24,10 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     if(isset($new_user["email"]) && isset($new_user["mot_de_passe"])) {
     $pdo = Database::getPdo();
 
-    $requete = $pdo->$pdo->prepare("SELECT * FROM utilisateurs WHERE email = :email");
+    $requete = $pdo->prepare("SELECT * FROM utilisateur WHERE email = :email");
 
     $requete->execute([
-        "email" => $new_user["email"],
-        "mot_de_passe" => $new_user["mot_de_passe"]
+        "email" => $new_user["email"]
     ]);
 
     echo $pdo->lastInsertId();
