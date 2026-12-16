@@ -34,14 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Page de connexion</title>
 </head>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="index-test.php">
+<link rel="stylesheet" href="index.php">
 <body>
     <div class="logo">
         <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
     </div>
 
     <div class="accueil">
-        <a href="index-test.php">Accueil</a>
+        <a href="index.php">Accueil</a>
     </div>
 
     <div class="quizz">
