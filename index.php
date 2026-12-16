@@ -10,6 +10,7 @@ require_once __DIR__ . '/init.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="connexion.php">
 </head>
 <body>
     
@@ -19,7 +20,7 @@ require_once __DIR__ . '/init.php';
     </div>
 
     <div class="accueil">
-        <a href="index-test.php">Accueil</a>
+        <a href="index.php">Accueil</a>
     </div>
 
     <div class="quizz">
