@@ -5,7 +5,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 }?>
+<div class="logo">
+        <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
+    </div>
 
+    <!-- MENU -->
+    <div class="accueil">
+        <a href="index.php">Accueil</a>
+    </div>
+
+    <div class="quizz">
+        <a href="quizz.php">Quizz</a>
+    </div>
+
+    <div class="connexion">
+        <a href="connexion.php">Connexion</a>
+    </div>
+
+    <a href="inscription.php" class="btn-inscription">
+        Créer un compte
+    </a>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

@@ -19,7 +19,7 @@ require_once __DIR__ . '/init.php';
     </div>
 
     <div class="accueil">
-        <a href="index-test.php">Accueil</a>
+        <a href="index.php">Accueil</a>
     </div>
 
     <div class="quizz">
