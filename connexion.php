@@ -10,7 +10,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
     </div>
 
-    <!-- MENU -->
     <div class="accueil">
         <a href="index.php">Accueil</a>
     </div>
