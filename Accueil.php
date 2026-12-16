@@ -12,19 +12,8 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quizzeo</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            background-color: #EDC7B7;
-            margin: 0;
-        }
-
-        header {
-            background-color: #db9a6f;
-            display: flex;
-            justify-content: space-around;
-            width: 100%;
-        }
-
         form {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -53,8 +42,26 @@ session_start();
 
 <body>
     <header>
-        <h2>Quizzeo</h2>
-        <p>Page de Quiz</p>
+        <div class="logo">
+        <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
+    </div>
+
+    <!-- MENU -->
+    <div class="accueil">
+        <a href="index.php">Accueil</a>
+    </div>
+
+    <div class="quizz">
+        <a href="Accueil.php">Quizz</a>
+    </div>
+
+    <div class="connexion">
+        <a href="connexion.php">Connexion</a>
+    </div>
+
+    <a href="inscription.php" class="btn-inscription">
+        Créer un compte
+    </a>
     </header>
     <form id="quiz1" method="post" action="Resultats.php">
         <fieldset>
