@@ -17,11 +17,10 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
     var_dump($new_user);
 
-    if(isset($new_user["email"]) && isset($new_user["motdepasse"])) {
+    if(isset($new_user["email"]) && isset($new_user["mot_de_passe"])) {
     $pdo = Database::getPdo();
 
-    $requete = $pdo->query("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe)
-     VALUES (:nom, :prenom, :email, :mot_de_passe)");
+    $requete = $pdo->prepare("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe) VALUES (:nom, :prenom, :email, :mot_de_passe)");
 
     $requete->execute([
         "nom" => $new_user["nom"],
@@ -30,7 +29,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "mot_de_passe" => $new_user["mot_de_passe"]
     ]);
 
-    echo $pdo->lastInsertId();
+    echo "ici";
 
 
     var_dump($pdo);
@@ -61,7 +60,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
     </div>
 
-    
+
     <div class="accueil">
         <a href="index.php">Accueil</a>
     </div>
