@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mer. 16 déc. 2026 à 12:27
+-- Généré le : mer. 16 déc. 2026 à 15:20
 -- Version du serveur : 10.11.19-MariaDB
 -- Version de PHP : 8.5.13
 
@@ -178,6 +178,16 @@ ALTER TABLE `repond`
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`id_utilisateur`),
   ADD UNIQUE KEY `nom_entreprise` (`nom_entreprise`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `utilisateur`
+--
+ALTER TABLE `utilisateur`
+  MODIFY `id_utilisateur` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Contraintes pour les tables déchargées

@@ -1,5 +1,5 @@
 CREATE TABLE UTILISATEUR(
-   id_utilisateur INT,
+   id_utilisateur INT AUTO_INCREMENT,
    nom VARCHAR(100)  NOT NULL,
    prenom VARCHAR(100) ,
    email VARCHAR(150)  NOT NULL,
