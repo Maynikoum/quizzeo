@@ -2,17 +2,16 @@
 <?php
 
 require_once __DIR__ . '/Database.php';
-echo "salut";
+echo "";
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
     echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
     
     $new_user = [
         "email"=>$_POST["email"],
-        "motdepasse"=> $_POST['motdepasse'],
-        "nom"=> $_POST['nom'],
-        "prenom"=> $_POST['prenom'],
-
+        "mot_de_passe"=> $_POST["mot_de_passe"],
+        "nom"=> $_POST["nom"],
+        "prenom"=> $_POST["prenom"],
     
     ];
 
@@ -28,7 +27,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "nom" => $new_user["nom"],
         "prenom" => $new_user["prenom"],
         "email" => $new_user["email"],
-        "mot_de_passe" => $new_user["motdepasse"]
+        "mot_de_passe" => $new_user["mot_de_passe"]
     ]);
 
     echo $pdo->lastInsertId();
@@ -53,6 +52,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <title>Inscription QUIZZEO</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="connexion.php">
 </head>
 
 <body>
@@ -68,7 +68,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 
     <div class="quizz">
-        <a href="quizz.php">Quizz</a>
+        <a href="Accueil.php">Quizz</a>
     </div>
 
     <div class="connexion">
@@ -79,22 +79,22 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         Créer un compte
     </a>
 
-    <!-- FORMULAIRE -->
+
     <div class="inscription">
 
         <h1>Créer un compte</h1>
 
         <form method="POST" action="inscription.php">
-
-            <input type="text" name="nom" placeholder="Votre nom" required>
-
-            <input type="text" name="prenom" placeholder="Votre prenom" required>
-
-            <input type="email" name="email" placeholder="Votre adresse mail" required>
-
-            <input type="password" name="motdepasse" placeholder="Votre mot de passe" required>
-
-            <button type="submit">Créer mon compte</button>
+<br>
+            <input type="text" name="nom" placeholder="Votre nom" required><br>
+<br>
+            <input type="text" name="prenom" placeholder="Votre prenom" required><br>
+<br>
+            <input type="email" name="email" placeholder="Votre adresse mail" required><br>
+<br>
+            <input type="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required><br>
+<br>
+            <button type="submit"><strong>Créer mon compte</strong></button>
 
         </form>
 
@@ -106,6 +106,4 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
 </body>
 </html>
-';
 
-?>
