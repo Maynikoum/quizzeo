@@ -1,11 +1,31 @@
 <?php
 session_start();
+require_once __DIR__ . '/init.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 }?>
+<div class="logo">
+        <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
+    </div>
 
+    <!-- MENU -->
+    <div class="accueil">
+        <a href="index.php">Accueil</a>
+    </div>
+
+    <div class="quizz">
+        <a href="quizz.php">Quizz</a>
+    </div>
+
+    <div class="connexion">
+        <a href="connexion.php">Connexion</a>
+    </div>
+
+    <a href="inscription.php" class="btn-inscription">
+        Créer un compte
+    </a>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,22 +34,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Page de connexion</title>
 </head>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="index-test.php">
 <body>
+    <div class="logo">
+        <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
+    </div>
+
+    <div class="accueil">
+        <a href="index-test.php">Accueil</a>
+    </div>
+
+    <div class="quizz">
+        <a href="quizz.php">Quizz</a>
+    </div>
+
+    <div class="connexion">
+        <a href="connexion.php">Connexion</a>
+    </div>
+
+    <a href="inscription.php" class="btn-inscription">
+        Créer un compte
+    </a>
 <form action="" method="post">
     <div>
-        <p class="paragraphe1"><strong>Connexion au compte :</strong></p>
-        <label for="email">Email :</label>
+        <p class="paragraphe1"><strong>CONNEXION AU COMPTE :</strong></p><br><br>
+        <label for="email"><strong>Email :</strong></label>
         <input type="text" id="email" name="email" placeholder="julienpoirier7770@gmail.com" required>
     </div> <br>
     <div>
-    <label for="password">Mot de passe :</label>
+    <label for="password"><strong>Mot de passe :</strong></label>
     <input type="password" id="password" name="password" required>
     </div>
 
-<br>
-<button type="submit">Connexion</button>
+<br><br>
+<button type="submit"><strong>Connexion</strong></button><br>
+<p>Vous n'avez pas de compte ? <br><br>Créer un compte ici : <a href="inscription.php">Créer un compte</a></p>
 </form>    
 
 </body>
 </html>
-
+<footer></footer>

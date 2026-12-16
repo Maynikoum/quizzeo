@@ -64,7 +64,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- MENU -->
     <div class="accueil">
-        <a href="index-test.php">Accueil</a>
+        <a href="index.php">Accueil</a>
     </div>
 
     <div class="quizz">
