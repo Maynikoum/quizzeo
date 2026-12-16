@@ -1,7 +1,46 @@
 
 <?php
+
+require_once __DIR__ . '/Database.php';
 echo "salut";
 
+if($_SERVER["REQUEST_METHOD"] === "POST") {
+    echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
+    
+    $new_user = [
+        "email"=>$_POST["email"],
+        "motdepasse"=> $_POST['motdepasse'],
+        "nom"=> $_POST['nom'],
+        "prenom"=> $_POST['prenom'],
+
+    
+    ];
+
+    var_dump($new_user);
+
+    if(isset($new_user["email"]) && isset($new_user["motdepasse"])) {
+    $pdo = Database::getPdo();
+
+    $requete = $pdo->query("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe)
+     VALUES (:nom, :prenom, :email, :mot_de_passe)");
+
+    $requete->execute([
+        "nom" => $new_user["nom"],
+        "prenom" => $new_user["prenom"],
+        "email" => $new_user["email"],
+        "mot_de_passe" => $new_user["motdepasse"]
+    ]);
+
+    echo $pdo->lastInsertId();
+
+
+    var_dump($pdo);
+
+    };
+    exit();
+
+
+}
 ?>
 
 <html>
@@ -48,6 +87,8 @@ echo "salut";
         <form method="POST" action="inscription.php">
 
             <input type="text" name="nom" placeholder="Votre nom" required>
+
+            <input type="text" name="prenom" placeholder="Votre prenom" required>
 
             <input type="email" name="email" placeholder="Votre adresse mail" required>
 
