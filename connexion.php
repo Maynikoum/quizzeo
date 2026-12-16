@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <div class="quizz">
-        <a href="quizz.php">Quizz</a>
+        <a href="Accueil.php">Quizz</a>
     </div>
 
     <div class="connexion">
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <div class="quizz">
-        <a href="quizz.php">Quizz</a>
+        <a href="Accueil.php">Quizz</a>
     </div>
 
     <div class="connexion">
