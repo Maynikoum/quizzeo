@@ -4,13 +4,13 @@ CREATE TABLE UTILISATEUR(
    prenom VARCHAR(100) ,
    email VARCHAR(150)  NOT NULL,
    mot_de_passe VARCHAR(255)  NOT NULL,
-   nom_entreprise BOOLEAN NOT NULL,
+   nom_entreprise BOOLEAN,
    actif BOOLEAN NOT NULL,
    date_creation DATETIME NOT NULL,
    derniere_connexion DATETIME,
-   nom_ecole BOOLEAN NOT NULL,
    role VARCHAR(50)  NOT NULL,
-   PRIMARY KEY(id_utilisateur)
+   PRIMARY KEY(id_utilisateur),
+   UNIQUE(nom_entreprise)
 );
 
 CREATE TABLE QUIZ(
