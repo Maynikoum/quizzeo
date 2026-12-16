@@ -78,22 +78,22 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         Créer un compte
     </a>
 
-    <!-- FORMULAIRE -->
+
     <div class="inscription">
 
         <h1>Créer un compte</h1>
 
         <form method="POST" action="inscription.php">
-
-            <input type="text" name="nom" placeholder="Votre nom" required>
-
-            <input type="text" name="prenom" placeholder="Votre prenom" required>
-
-            <input type="email" name="email" placeholder="Votre adresse mail" required>
-
-            <input type="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required>
-
-            <button type="submit">Créer mon compte</button>
+<br>
+            <input type="text" name="nom" placeholder="Votre nom" required><br>
+<br>
+            <input type="text" name="prenom" placeholder="Votre prenom" required><br>
+<br>
+            <input type="email" name="email" placeholder="Votre adresse mail" required><br>
+<br>
+            <input type="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" required><br>
+<br>
+            <button type="submit"><strong>Créer mon compte</strong></button>
 
         </form>
 
@@ -105,6 +105,4 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
 </body>
 </html>
-';
 
-?>
