@@ -11,7 +11,7 @@ require_once __DIR__ . '/Database.php';
 echo "";
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
-    echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
+    echo "Je suis une requête en POST, c'est ici que je vais gérer la connexion de mon user";
     
     $new_user = [
         "email"=>$_POST["email"],
@@ -30,10 +30,12 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "email" => $new_user["email"]
     ]);
 
-    echo $pdo->lastInsertId();
+
+    $user = $requete->fetch(PDO::FETCH_ASSOC);
 
 
-    var_dump($pdo);
+
+    var_dump($user);
 
     };
     exit();
@@ -50,7 +52,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 
     <div class="quizz">
-        <a href="Accueil.php">Quizz</a>
+        <a href="inscription.php">Quizz</a>
     </div>
 
     <div class="connexion">
@@ -79,7 +81,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 
     <div class="quizz">
-        <a href="Accueil.php">Quizz</a>
+        <a href="inscription.php">Quizz</a>
     </div>
 
     <div class="connexion">
