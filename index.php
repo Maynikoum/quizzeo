@@ -2,6 +2,9 @@
 require_once __DIR__ . '/init.php';
 session_start();
 
+echo password_hash("AZERTY", PASSWORD_DEFAULT);
+$token = $_GET['token'] ?? null;
+
 if (isset($_SESSION["user"])) {
     echo "<h1 class='message'>Je suis connecté</h1>";
 
