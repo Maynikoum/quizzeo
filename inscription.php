@@ -31,16 +31,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
        
-        $requete = $pdo->prepare("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe) VALUES (:nom, :prenom, :email, :mot_de_passe)");
+              $requete = $pdo->prepare("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe) VALUES (:nom, :prenom, :email, :mot_de_passe)");
 
         $requete->execute([
             "nom" => $new_user["nom"],
             "prenom" => $new_user["prenom"],
             "email" => $new_user["email"],
-            "mot_de_passe" => $new_user["mot_de_passe"]
+            "mot_de_passe" => password_hash($new_user["mot_de_passe"], PASSWORD_DEFAULT)
         ]);
 
-       
+
+    
         header('Location: connexion.php');
         exit();
     }
