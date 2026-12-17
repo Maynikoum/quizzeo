@@ -1,6 +1,18 @@
 <?php 
 require_once __DIR__ . '/init.php';
 
+session_start();
+
+if(isset($_SESSION["user"])) {
+    echo "Je suis connecté";
+
+    if($_SESSION["user"]["role"] == "admin") {
+        echo "Je suis un admin";
+    }
+} else {
+    echo "Je ne suis pas connecté";
+}
+
 ?>
 
 <!DOCTYPE html>
