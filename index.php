@@ -50,7 +50,12 @@ if(isset($_SESSION["user"])) {
 
     <div class="bienvenue">
         <h1>Bienvenue sur <span>QUIZZEO !</span></h1>
-        <a href="inscription.php">Commencer à jouer !</a>
+        <?php
+        if(isset($_SESSION["user"])) { ?>
+            <a href="Accueil.php">Commencer à jouer !</a>
+        <?php } elseif (!isset($_SESSION["user"])) { ?>
+            <a href="inscription.php">Commencer à jouer !</a>
+        <?php } ?>
     </div>
 
 </body>
