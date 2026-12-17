@@ -16,6 +16,15 @@ if (isset($_SESSION["user"])) {
 }
 ?>
 
+<?php
+    if (isset($_SESSION['user']) && $_SESSION['user']['role'] === 'admin'): ?>
+    <a href="gestion_quizz.php" class="btn-admin">Gérer les quizz</a>
+<?php
+ endif; 
+ ?>
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
