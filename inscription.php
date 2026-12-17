@@ -68,7 +68,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 
     <div class="quizz">
-        <a href="Accueil.php">Quizz</a>
+        <a href="inscription.php">Quizz</a>
     </div>
 
     <div class="connexion">
