@@ -2,7 +2,7 @@
 require_once __DIR__ . '/init.php';
 session_start();
 
-echo password_hash("AZERTY", PASSWORD_DEFAULT);
+echo password_hash("motdepasse123", PASSWORD_DEFAULT);
 $token = $_GET['token'] ?? null;
 
 if (isset($_SESSION["user"])) {
@@ -15,15 +15,6 @@ if (isset($_SESSION["user"])) {
     echo "<h1 class='message erreur'>Je ne suis pas connecté</h1>";
 }
 ?>
-
-<?php
-    if (isset($_SESSION['user']) && $_SESSION['user']['role'] === 'admin'): ?>
-    <a href="gestion_quizz.php" class="btn-admin">Gérer les quizz</a>
-<?php
- endif; 
- ?>
-
-
 
 <!DOCTYPE html>
 <html lang="fr">
