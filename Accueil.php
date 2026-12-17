@@ -2,6 +2,12 @@
 declare(strict_types=1);
 session_start();
 
+$token = $_GET['token'] ?? '';
+if ($token !== '' && !preg_match('/\A[a-f0-9]{64}\z/i', $token)) {
+    http_response_code(400);
+    exit('Token de quizz invalide.');
+}
+$formId = $token !== '' ? $token : 'quiz1';
 
 ?>
 
@@ -63,7 +69,10 @@ session_start();
         Créer un compte
     </a>
     </header>
-    <form id="quiz1" method="post" action="Resultats.php">
+    <form id="<?= htmlspecialchars($formId, ENT_QUOTES, 'UTF-8') ?>" method="post" action="Resultats.php">
+        <?php if ($token !== ''): ?>
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
+        <?php endif; ?>
         <fieldset>
             <legend>En quelle année débute la seconde Guerre Mondiale?</legend>
             <input type="radio" id="1933" name="question_1" value="1933" class="bouton" required>
@@ -106,10 +115,8 @@ session_start();
         </fieldset>
         <input type="submit" value="Envoyer">
     </form>
-
-    <template id="gerer-1">
-        <button>Gérer le quiz</button>
-    </template>
+    <button>Gérer le quiz</button>
+    <button>Voir vos quiz</button>
 </body>
 <script>
 
