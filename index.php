@@ -2,18 +2,8 @@
 require_once __DIR__ . '/init.php';
 session_start();
 
-echo password_hash("motdepasse123", PASSWORD_DEFAULT);
 $token = $_GET['token'] ?? null;
 
-if (isset($_SESSION["user"])) {
-    echo "<h1 class='message'>Je suis connecté</h1>";
-
-    if ($_SESSION["user"]["role"] == "admin") {
-        echo "<h2 class='badge'>Je suis admin</h2>";
-    }
-} else {
-    echo "<h1 class='message erreur'>Je ne suis pas connecté</h1>";
-}
 ?>
 
 <!DOCTYPE html>

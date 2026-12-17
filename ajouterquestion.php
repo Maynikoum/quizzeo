@@ -26,7 +26,7 @@ if (isset($_POST['id_quiz'])) {
     }
 
     $requete = $pdo->prepare(
-        'SELECT titre FROM quiz WHERE id_quiz = :id_quiz AND id_utilisateur = :id_utilisateur'
+        'SELECT titre, token_lien FROM quiz WHERE id_quiz = :id_quiz AND id_utilisateur = :id_utilisateur'
     );
     $requete->execute([
         'id_quiz' => $idQuiz,
@@ -38,6 +38,7 @@ if (isset($_POST['id_quiz'])) {
         exit('Quiz introuvable.');
     }
     $titre = $quiz['titre'];
+    $token = $quiz['token_lien'];
 
     $question = $_POST['question'] ?? '';
     $reponses = $_POST['reponses'] ?? [];
@@ -129,11 +130,13 @@ if (isset($_POST['id_quiz'])) {
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajout des questions</title>
 </head>
+
 <body>
     <h1>Ajouter une question au quiz : <?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?></h1>
     <?php if ($message !== ''): ?>
@@ -146,25 +149,15 @@ if (isset($_POST['id_quiz'])) {
         <fieldset>
             <legend>Réponses proposées (choisissez la bonne réponse) :</legend>
             <?php for ($index = 0; $index < 4; $index++): ?>
-                <input
-                    type="radio"
-                    name="bonne_reponse"
-                    value="<?= $index ?>"
-                    id="bonne_reponse_<?= $index ?>"
-                    required
-                >
+                <input type="radio" name="bonne_reponse" value="<?= $index ?>" id="bonne_reponse_<?= $index ?>" required>
                 <label for="reponse_<?= $index ?>">Réponse <?= $index + 1 ?> :</label>
-                <input
-                    type="text"
-                    name="reponses[]"
-                    id="reponse_<?= $index ?>"
-                    required
-                ><br>
+                <input type="text" name="reponses[]" id="reponse_<?= $index ?>" required><br>
             <?php endfor; ?>
         </fieldset>
         <button type="submit">Ajouter la question</button>
         <button type="button" onclick="window.location.href='Accueil.php'">Retourner vers les quizz</button>
-        <button type="button" onclick="window.location.href='voirquizz.php'">Voir ses quizz</button>
+        <button type="button" onclick="window.location.href='voirquizz.php?id_quiz=<?= (int) $idQuiz ?>'">Voir ses quizz</button>
     </form>
 </body>
+
 </html>
