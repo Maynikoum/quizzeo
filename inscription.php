@@ -2,10 +2,8 @@
 <?php
 
 require_once __DIR__ . '/Database.php';
-echo "";
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
-    echo "Je suis une requête en POST, c'est ici que je vais gérer la création de mon user";
     
     $new_user = [
         "email"=>$_POST["email"],
@@ -15,13 +13,11 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     
     ];
 
-    var_dump($new_user);
 
-    if(isset($new_user["email"]) && isset($new_user["motdepasse"])) {
+    if(isset($new_user["email"]) && isset($new_user["mot_de_passe"])) {
     $pdo = Database::getPdo();
 
-    $requete = $pdo->query("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe)
-     VALUES (:nom, :prenom, :email, :mot_de_passe)");
+    $requete = $pdo->prepare("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe) VALUES (:nom, :prenom, :email, :mot_de_passe)");
 
     $requete->execute([
         "nom" => $new_user["nom"],
@@ -30,11 +26,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         "mot_de_passe" => $new_user["mot_de_passe"]
     ]);
 
-    echo $pdo->lastInsertId();
-
-
-    var_dump($pdo);
-
+    header('Location: connexion.php');
     };
     exit();
 
@@ -62,7 +54,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         <span class="q">Q</span><span class="quiz">UIZZ</span><span class="e">E</span><span class="o">O</span>
     </div>
 
-    <!-- MENU -->
+
     <div class="accueil">
         <a href="index.php">Accueil</a>
     </div>
@@ -78,7 +70,6 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     <a href="inscription.php" class="btn-inscription">
         Créer un compte
     </a>
-
 
     <div class="inscription">
 

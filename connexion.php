@@ -4,7 +4,7 @@ require_once __DIR__ . '/init.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';}
+    $mdp = $_POST['mot_de_passe'] ?? '';}
     
 
 require_once __DIR__ . '/Database.php';
@@ -21,15 +21,13 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
 
     var_dump($new_user);
 
-    if(isset($new_user["email"]) && isset($new_user["motdepasse"])) {
+    if(isset($new_user["email"]) && isset($new_user["mot_de_passe"])) {
     $pdo = Database::getPdo();
 
-    $requete = $pdo->query("INSERT INTO utilisateur (email, mot_de_passe)
-     VALUES (:email, :mot_de_passe)");
+    $requete = $pdo->prepare("SELECT * FROM utilisateur WHERE email = :email");
 
     $requete->execute([
-        "email" => $new_user["email"],
-        "mot_de_passe" => $new_user["mot_de_passe"]
+        "email" => $new_user["email"]
     ]);
 
     echo $pdo->lastInsertId();
