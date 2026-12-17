@@ -119,6 +119,12 @@ session_start();
     // document.getElementById("bouton1").appendChild(tpl.content.cloneNode(true));
     // }
 
+
+
+
+
+
+
     /* const deja_repondu = []
 
     const reponses = {}
