@@ -86,6 +86,7 @@ if ($token === '' && $idQuizRecu === null) {
         <?php if ($role !== 'utilisateur'): ?>
             <p><a href="creerquizz.php">Créer un quiz</a></p>
         <?php endif; ?>
+        <button type="button" onclick="window.location.href='Accueil.php'">Retourner aux quiz</button>
     </body>
     </html>
     <?php
